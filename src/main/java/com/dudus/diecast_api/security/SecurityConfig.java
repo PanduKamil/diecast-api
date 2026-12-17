@@ -65,6 +65,7 @@ public class SecurityConfig {
 
                 // EndPoint Reseller
                 .requestMatchers(HttpMethod.GET, "/api/diecast/reseller").hasRole("RESELLER")
+                .requestMatchers(HttpMethod.GET, "/api/diecast/**").hasRole("OWNER")
                 .anyRequest().authenticated()
             )
             .exceptionHandling(ex -> ex

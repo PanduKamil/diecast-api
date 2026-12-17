@@ -168,7 +168,7 @@ Authorization: Bearer eyJhbGc...
 | Role | Akses |
 |---|---|
 | OWNER | Semua endpoint |
-| RESELLER | GET barang, GET katalog reseller, POST transaksi/jual, POST booking |
+| RESELLER | GET katalog reseller, POST transaksi/jual, POST booking |
 
 Endpoint khusus OWNER:
 
@@ -177,6 +177,7 @@ Endpoint khusus OWNER:
 - DELETE & PUT `/api/diecast/**`
 - POST `/api/transaksi/batal/**`
 - POST `/api/booking/lunas/**`
+- GET `/api/diecast/**`
 
 ---
 
