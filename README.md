@@ -101,6 +101,8 @@ security/     → JWT filter, rate limit filter, token util, security config
 | POST   | `/api/arus-kas/suntik`         | Suntik modal (OWNER only)               |
 | POST   | `/api/arus-kas/reset/profit`   | Cairkan profit owner (OWNER only)       |
 | POST   | `/api/arus-kas/reset/reseller` | Cairkan komisi reseller (OWNER only)    |
+| GET    | `/api/arus-kas/{id}`           | Detail satu mutasi kas (OWNER only)     |
+| DELETE | `/api/arus-kas/{id}`           | Hapus satu mutasi kas (OWNER only)      |
 
 **Sistem dompet:**
 
@@ -230,7 +232,7 @@ jalan dan profile `local` aktif (`SPRING_PROFILES_ACTIVE=local`).
 Set environment variable `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, dan `PORT`.
 
 Untuk membuat nilai `JWT_SECRET` yang acak, jalankan ini sekali di PowerShell
-lalu simpan hasilnya sebagai environment variable di server (jangan di-commit):
+lalu simpan hasilnya sebagai environment variable di server(Jangan dicommit ke github):
 
 ```
 $b = New-Object byte[] 48; [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)
