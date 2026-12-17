@@ -57,6 +57,7 @@ public class SecurityConfig {
                 // EndPoinKhusus Owner
                 .requestMatchers(HttpMethod.GET,"/api/arus-kas/**").hasRole("OWNER")
                 .requestMatchers(HttpMethod.POST,"/api/arus-kas/**").hasRole("OWNER")
+                .requestMatchers(HttpMethod.POST, "/api/diecast/**").hasRole("OWNER")
                 .requestMatchers(HttpMethod.DELETE,"/api/diecast/**").hasRole("OWNER")
                 .requestMatchers(HttpMethod.PUT,"/api/diecast/**").hasRole("OWNER")
                 .requestMatchers(HttpMethod.POST,"/api/transaksi/batal/**").hasRole("OWNER")
