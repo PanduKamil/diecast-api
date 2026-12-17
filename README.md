@@ -1,5 +1,6 @@
 # DiecastData API v2 — Spring Boot
 
+**Live demo (Swagger):** https://diecast-api.onrender.com/swagger-ui/index.html
 Backend sistem manajemen gudang dan keuangan untuk bisnis resale diecast/hotwheels. Migrasi dari Javalin ke Spring Boot dengan arsitektur berlapis yang lebih terstruktur.
 
 ---
@@ -8,7 +9,7 @@ Backend sistem manajemen gudang dan keuangan untuk bisnis resale diecast/hotwhee
 
 - **Java 17** + **Spring Boot 3.5**
 - **Spring Data JPA** + **Hibernate**
-- **PostgreSQL** (Docker Local)
+- **PostgreSQL 16** (Docker untuk lokal, Neon untuk production)
 - **Maven**
 - **Lombok**
 - **Spring Security** + **JWT (jjwt 0.11.5)**
@@ -42,7 +43,7 @@ security/     → JWT filter, rate limit filter, token util, security config
 | GET    | `/api/diecast/filter?statusParkir=true` | Filter by status parkir                        |
 | GET    | `/api/diecast/search?nama=hotwheels`    | Search barang by nama                          |
 | GET    | `/api/diecast/reseller`                 | Katalog reseller (tanpa harga modal, stok > 0) |
-| POST   | `/api/diecast`                          | Tambah / restock barang                        |
+| POST   | `/api/diecast`                          | Tambah / restock barang(OWNER only)            |
 | PUT    | `/api/diecast/{id}`                     | Update barang (OWNER only)                     |
 | DELETE | `/api/diecast/{id}`                     | Hapus barang (OWNER only)                      |
 
@@ -370,7 +371,7 @@ Gunakan `content` untuk data, `totalPages` untuk navigasi halaman, `number` untu
 - Semua operasi finansial menggunakan `@Transactional` — jika satu langkah gagal, seluruh operasi di-rollback otomatis
 - Harga modal menggunakan **weighted average** — akurat saat ada restock dengan harga berbeda
 - Snapshot harga modal disimpan per transaksi — histori profit tidak terpengaruh perubahan modal di masa depan
-- Sistem arus kas menggunakan prinsip **double-entry** — setiap pergerakan uang tercatat masuk/keluar
+- Pencatatan mutasi kas masuk/keluar — setiap pergerakan uang tercatat masuk/keluar
 - **DTO Pattern** — Entity tidak pernah di-expose langsung ke response. Request DTO memisahkan validasi input dari struktur database. Field sensitif seperti `hargaModalSnapshot` dan `netProfitOwner` tidak dikirim ke reseller
 - **Dashboard keuangan** — saldo real-time per dompet, total omset, profit all-time, ROI otomatis terhitung
 - **Role-based access** — role disimpan di JWT token, diverifikasi tiap request via Spring Security. OWNER akses penuh, RESELLER akses terbatas
@@ -407,4 +408,4 @@ Gunakan `content` untuk data, `totalPages` untuk navigasi halaman, `number` untu
 - [x] Katalog reseller (hide hargaModal dari reseller)
 - [x] Rate limiting (proteksi brute force login)
 - [ ] Refresh token
-- [ ] Deploy
+- [x] Deploy
