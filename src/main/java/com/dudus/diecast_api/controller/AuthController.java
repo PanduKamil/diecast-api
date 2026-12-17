@@ -29,11 +29,15 @@ public class AuthController {
         String username = body.get("username");
         String password = body.get("password");
 
+        if (username == null || username.isBlank() || password == null || password.isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Username dan password wajib diisi"));
+        }
         Users user = usersRepository.findByUsername(username);
+        
 
         if (user == null || !passwordEncoder.matches(password, user.getPasswordHash())) {
             return ResponseEntity.status(401)
-                    .body(Map.of("message", "Usernam atau Password salah"));
+                    .body(Map.of("message", "Username atau Password salah"));
         }
         String token =jwtUtil.generateToken(username, user.getRole());
         return ResponseEntity.ok(Map.of(
