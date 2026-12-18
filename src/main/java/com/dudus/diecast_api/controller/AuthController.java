@@ -53,7 +53,7 @@ public class AuthController {
 
         if (username == null || username.isBlank() || password == null || password.length() < 8) {
             return ResponseEntity.badRequest()
-            .body(Map.of("message", "Username dan password wajib diisi dan password minimal 8 karakter"));
+            .body(Map.of("message", "Username, password wajib diisi dan password minimal 8 karakter"));
             }
 
         if (usersRepository.findByUsername(username) != null) {
